@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MANIM Engine — Engineering Animations from Prompts</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">∫</span>
+      <div>
+        <h1>MANIM Engine</h1>
+        <p>Prompt-based mathematical animation for engineering education</p>
+      </div>
+    </div>
+    <div class="health" id="health">checking…</div>
+  </header>
+
+  <main class="container">
+    <section class="composer card">
+      <label for="prompt">Describe the animation</label>
+      <textarea id="prompt" rows="4" placeholder="e.g. Explain the convolution of two rectangular pulses, step by step, with annotated plots."></textarea>
+
+      <div class="examples">
+        <span>Try:</span>
+        <button class="chip" data-example="Visualize the Taylor series approximation of sin(x) around x=0 up to the 5th-order term, showing each successive polynomial.">Taylor series of sin(x)</button>
+        <button class="chip" data-example="Show the convolution of two rectangular pulses, animating the flip-and-slide and revealing the resulting triangular output.">Convolution of pulses</button>
+        <button class="chip" data-example="Animate a block sliding down a frictionless incline at 30°, showing the free-body diagram with gravity and normal force, then the motion.">Block on incline</button>
+        <button class="chip" data-example="Draw an RC low-pass filter schematic and animate its step response next to it, labelling the time constant tau = RC.">RC low-pass filter</button>
+      </div>
+
+      <div class="controls">
+        <label class="select-label">
+          Quality
+          <select id="quality">
+            <option value="low_quality">Low (fast)</option>
+            <option value="medium_quality" selected>Medium</option>
+            <option value="high_quality">High</option>
+            <option value="production_quality">Production (slow)</option>
+          </select>
+        </label>
+        <button class="primary" id="generate-btn">Generate animation</button>
+      </div>
+    </section>
+
+    <section class="job card" id="active-job" hidden>
+      <div class="job-header">
+        <h2 id="job-title">Job</h2>
+        <span class="status-pill" id="status-pill">queued</span>
+      </div>
+      <div class="job-prompt" id="job-prompt"></div>
+      <ol class="timeline" id="timeline"></ol>
+
+      <div class="result" id="result" hidden>
+        <video id="video" controls></video>
+        <details class="code-block">
+          <summary>View generated MANIM code</summary>
+          <pre><code id="generated-code"></code></pre>
+        </details>
+      </div>
+
+      <div class="error" id="error" hidden></div>
+    </section>
+
+    <section class="history card">
+      <h2>Recent jobs</h2>
+      <ul id="jobs-list" class="jobs-list"><li class="empty">No jobs yet.</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>MANIM Engine — SURGE Program · powered by Claude + Manim Community</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
